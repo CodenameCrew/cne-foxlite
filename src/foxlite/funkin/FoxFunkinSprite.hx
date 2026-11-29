@@ -30,14 +30,6 @@ typedef FunkinSprite = Dynamic; // Keep haxe happy
 */
 
 class FoxFunkinSprite extends FoxFlxSprite {
-
-	/**
-		If true, the mesh will be offset by the sprite's `_matrix`.
-		
-		Disable it if you want to control it manually
-	**/
-	public var useMatrixOffsets:Bool = true;
-
 	var __prevGraphicWidth:Int = 0;
 	var __prevGraphicHeight:Int = 0;
 
@@ -59,19 +51,29 @@ class FoxFunkinSprite extends FoxFlxSprite {
 		super(target, _material, spritePixelSize);
 	}
 
+	var __lastAnim:Null<String> = null;
+	public override function update(dt:Float) {
+		if(checkAnimate()) {
+			checkBitmap();
+			calculateMesh();
+		}
+		super.update(dt);
+	}
+	
 	public override function calculateMesh() {
 		if(!checkAnimate() || _matrix == null) {
 			super.calculateMesh(); // If this is not an animate sprite we do the normal uv animating stuff
 			return;
 		}
 
+		var spr:FunkinSprite = (cast sprite:FunkinSprite);
 		var mesh = meshes[0];
 		var width = __prevGraphicWidth;
 		var height = __prevGraphicHeight;
-		var w = width / 2 * pixelSize;
-		var h = height / 2 * pixelSize;
-		var ox = useMatrixOffsets ? w - _matrix.tx * pixelSize : 0;
-		var oy = useMatrixOffsets ? -(h - _matrix.ty * pixelSize) : 0;
+		var w = width * pixelSize;
+		var h = height * pixelSize;
+		var ox = (spr.timeline._bounds.x - spr.frameOffset.x) * pixelSize;
+		var oy = spr.frameOffset.y * pixelSize; // Why does timeline bounds y not work
 
 		if(!__defaultUVs) {
 			uvsRaw[0] = 0; uvsRaw[1] = 0;
@@ -84,10 +86,10 @@ class FoxFunkinSprite extends FoxFlxSprite {
 		
 		var fX = flipX ? -1 : 1;
 		var fY = flipY ? -1 : 1;
-		var f0X = (-w+ox) * fX;
-		var f1X = ( w+ox) * fX;
-		var f0Y = ( h+oy) * fY;
-		var f1Y = (-h+oy) * fY;
+		var f0X = (0 + ox - (spr.origin.x * pixelSize)) * fX;
+		var f1X = (w + ox - (spr.origin.x * pixelSize)) * fX;
+		var f0Y = (h + oy - (spr.origin.y * pixelSize)) * fY;
+		var f1Y = (0 + oy - (spr.origin.y * pixelSize)) * fY;
 
 		verticesRaw[0] = f0X; verticesRaw[1] = f0Y; //verticesRaw[2] = 0;
 		verticesRaw[3] = f1X; verticesRaw[4] = f0Y; //verticesRaw[5] = 0;
