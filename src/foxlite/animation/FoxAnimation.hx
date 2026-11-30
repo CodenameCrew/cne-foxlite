@@ -54,7 +54,7 @@ class FoxAnimation {
 
 	public var duration(default, set):Float = 0;
 	public var loop:Bool = false;
-	public var name #if !foxlite_polymod (default, null) #end:String;
+	public var name(default, null):String;
 	public var assetsKey:String;
 
 	function set_duration(v:Float):Float {
@@ -68,7 +68,7 @@ class FoxAnimation {
 		FoxRenderer.allocationsThisFrame += 3;
 	}
 
-	public function addTrack(trackName:String, type:FoxTrackType=#if !foxlite_polymod FoxTrackType.FLOAT #else 0 #end):Any {
+	public function addTrack(trackName:String, type:FoxTrackType=FoxTrackType.FLOAT):Any {
 		// This weird syntax is to avoid an even weirder syntax for polymod compatibility
 		var track:Any = switch(type) {
 			case FoxTrackType.ANGLE,

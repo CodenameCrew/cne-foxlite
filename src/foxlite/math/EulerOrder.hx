@@ -1,6 +1,6 @@
 package foxlite.math;
 
-#if !foxlite_polymod abstract #else class #end EulerOrder #if !foxlite_polymod (Int) from Int to Int #end {
+abstract EulerOrder(Int) from Int to Int {
 	/**
 		Roll -> Yaw -> Pitch
 

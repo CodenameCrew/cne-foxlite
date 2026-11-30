@@ -5,7 +5,6 @@ import foxlite.FoxBasic;
 import foxlite.FoxCamera;
 import foxlite.environment.FoxEnvironment;
 import foxlite.funkin.FoxExtendableSprite;
-import foxlite.funkin.PolymodUtils;
 import foxlite.group.FoxGroup;
 import foxlite.group.FoxTypedGroup;
 import foxlite.material.FoxMaterial;
@@ -50,7 +49,7 @@ class FoxScene extends FoxExtendableSprite {
 	/**
 		A FoxGroup containing all of foxlite's active objects (including other groups)
 	**/
-	public var foxGroup:FoxTypedGroup<FoxBasic> = #if !foxlite_polymod new FoxGroup(); #else PolymodUtils.getFoxGroup(); #end
+	public var foxGroup:FoxTypedGroup<FoxBasic> = new FoxGroup();
 
 	/**
 		An array containing `FoxCamera`s, this is intended to be used globally
@@ -92,7 +91,7 @@ class FoxScene extends FoxExtendableSprite {
 	* Draw groups are meant to be used for post-processing, offscreen rendering and shadow passes. 
 	* For example rendering a single mesh to a noise texture and then using that texture in the next group.
 	*/
-	public var drawGroups #if !foxlite_polymod : Array<FoxDrawTree> #end = [new BalancedTree()];
+	public var drawGroups:Array<FoxDrawTree> = [new BalancedTree()];
 
 	public var __width:Float = 0;
 	public var __height:Float = 0;
