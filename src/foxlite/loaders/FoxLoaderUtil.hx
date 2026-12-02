@@ -14,9 +14,6 @@ class FoxLoaderUtil {
 	**/
 	public static function initPathClass(?Class:Dynamic) {
 		FoxLoaderUtil.PathsClass = Class;
-		#if foxlite_polymod
-		trace(PathsClass);
-		#end
 	}
 
 	// These are dynamic so you can change them at runtime

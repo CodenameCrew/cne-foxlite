@@ -220,10 +220,7 @@ class FoxFlxSprite extends FoxModel {
 			_matrix.translate(-sprite.origin.y-srcY, -sprite.origin.x);
 		}
 		else _matrix.translate(-sprite.origin.x, -sprite.origin.y);
-		#if cne
 		_matrix.translate(-sprite.frameOffset.x, -sprite.frameOffset.y);
-		#end
-		
 	}
 
 	/**
