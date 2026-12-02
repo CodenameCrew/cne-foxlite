@@ -229,10 +229,7 @@ class FoxMaterial {
 	**/
 	public function pushShaderUniforms(passShader:FoxShader) {
 		for(key => value in params) {
-			// HScript Polymod has blacklisted Type.typeof so no switch case for us.'
-			// WE are not polymod
-			switch Type.typeof(value)
-			{
+			switch Type.typeof(value) {
 				case TBool:
 					passShader.setBool(key, value);
 				case TInt, TFloat:
