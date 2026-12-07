@@ -41,7 +41,7 @@ typedef DDSMipData = {
 }
 
 // DXGI texture formats for DX10+ (EXT_texture_compression_bptc)
-#if !foxlite_polymod abstract #else class #end DXGIFormat #if !foxlite_polymod (Int) from Int to Int #end {
+abstract DXGIFormat(Int) from Int to Int {
 	public inline static final BC1_UNORM = 71;
 	public inline static final BC1_UNORM_SRGB = 72;
 	public inline static final BC2_UNORM = 74;
@@ -128,7 +128,7 @@ class FoxTexture {
 	private var __format:String = null;
 	private var __type:String = null;
 
-	public function new(wrapMode:FoxWrapMode=#if !foxlite_polymod FoxWrapMode.CLAMP #else 0 #end, filter:FoxTextureFilter=#if !foxlite_polymod FoxTextureFilter.LINEAR #else 4 #end, mipFilter:FoxMipFilter=#if !foxlite_polymod FoxMipFilter.MIPNONE #else 2 #end) {
+	public function new(wrapMode:FoxWrapMode=FoxWrapMode.CLAMP, filter:FoxTextureFilter=FoxTextureFilter.LINEAR, mipFilter:FoxMipFilter=FoxMipFilter.MIPNONE) {
 		FoxRenderer.allocationsThisFrame += 1;
 		context = FoxRenderer.getContext();
 		this.wrapMode = wrapMode;
@@ -198,7 +198,7 @@ class FoxTexture {
 		glTexture = null;
 	}
 
-	public static function fromBitmapData(data:BitmapData, format:Context3DTextureFormat=#if !foxlite_polymod Context3DTextureFormat.BGRA #else 1 #end, mipmaps:Bool=false, ?params:FoxTextureParams):FoxTexture {
+	public static function fromBitmapData(data:BitmapData, format:Context3DTextureFormat=Context3DTextureFormat.BGRA, mipmaps:Bool=false, ?params:FoxTextureParams):FoxTexture {
 		if(data == null) return null;
 		// TODO: Add compressed textures
 		var tex = FoxRenderer.getContext().createTexture(data.width, data.height, format, false);
@@ -216,7 +216,7 @@ class FoxTexture {
 	/**
 		Loads a `FoxTexture` from an image located in `images/` (with .png extension)
 	**/
-	public static function fromImage(name:String, mipmaps:Bool=false, format:Context3DTextureFormat=#if !foxlite_polymod Context3DTextureFormat.BGRA #else 1 #end, ?params:FoxTextureParams):FoxTexture {
+	public static function fromImage(name:String, mipmaps:Bool=false, format:Context3DTextureFormat=Context3DTextureFormat.BGRA, ?params:FoxTextureParams):FoxTexture {
 		return fromImageRaw(FoxLoaderUtil.imagePath(name), mipmaps, format, params);
 	}
 	
@@ -225,7 +225,7 @@ class FoxTexture {
 
 		This may also include compressed textures with the .dds and .astc extension
 	**/
-	public static function fromImageRaw(name:String, mipmaps:Bool=false, format:Context3DTextureFormat=#if !foxlite_polymod Context3DTextureFormat.BGRA #else 1 #end, ?params:FoxTextureParams):FoxTexture {
+	public static function fromImageRaw(name:String, mipmaps:Bool=false, format:Context3DTextureFormat=Context3DTextureFormat.BGRA, ?params:FoxTextureParams):FoxTexture {
 		if(FoxCache.textures().exists(name)) return FoxCache.textures().get(name);
 		
 		var isDataUrl = StringTools.startsWith(name, "data:");

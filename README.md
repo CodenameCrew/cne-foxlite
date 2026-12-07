@@ -1,5 +1,5 @@
 <p width="100%" align="center">
-<img src="https://github.com/dwdvIl/foxlite/blob/master/assets/images/foxlite.png?raw=true" alt="Foxlite logo concept by WafflesFox" width="512" />
+<img src="https://github.com/CodenameCrew/cne-foxlite/blob/master/assets/images/puplite.gif?raw=true" width="512" />
 </p>
 
 Foxlite is a hardware-accelerated 3D renderer made in Haxe that aims to leverage Flixel's and Lime's capabilities to beyond what's intended.
@@ -88,15 +88,6 @@ On your `Project.xml`, under `<project>` add this line:
 ```
 
   
-
-## Installing FoxLite for V-Slice
-
-1. Clone this repository to your V-Slice `mods` folder
-
-2.  **Create a new mod folder (can have any name), move**  `foxlite_softcoded.json`  **inside, rename it to**  `_polymod_meta.json`
-
-3. That's it, you now have it installed!
-
   
   ## Guides
 Currently, there's not a lot of guides because I'm the only one developing this focusing more on the code, but people have made some to help you get started.
