@@ -3,6 +3,7 @@
     xsi:schemaLocation="http://lime.software/project/1.0.4 http://lime.software/xsd/project-1.0.4.xsd">
 
 	<haxedef name="foxlite" />
+	<haxedef name="linc_box3d" if="foxlite_physics"/>
 	<haxeflag name="--macro" value="foxlite.macro.HScriptCompatMacro.run()" />
 
 	<!-- Include default foxlite shaders for easy debugging/modding -->

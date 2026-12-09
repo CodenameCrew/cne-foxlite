@@ -1,5 +1,6 @@
 package foxlite.physics;
 
+#if foxlite_physics
 abstract FoxPhysicsBodyType(Int) from Int to Int {
 
 	/**
@@ -44,3 +45,4 @@ abstract FoxPhysicsBodyType(Int) from Int to Int {
 		}
 	}
 }
+#end

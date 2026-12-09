@@ -20,8 +20,9 @@ import haxe.ds.StringMap;
 import lime.math.Vector2;
 import openfl.display3D.Context3D;
 import openfl.geom.Vector3D;
-
+#if foxlite_physics
 import foxlite.physics.FoxPhysicsWorldBase;
+#end
 
 class FoxScene extends FoxExtendableSprite {
 
@@ -63,7 +64,8 @@ class FoxScene extends FoxExtendableSprite {
 		Note: Subject to change in the future.
 	**/
 	public var environment:FoxEnvironment = new FoxEnvironment();
-	
+
+	#if foxlite_physics
 	/**
 		The physics world container for this scene, this handles all physics
 		related functions
@@ -78,6 +80,7 @@ class FoxScene extends FoxExtendableSprite {
 		this.physicsWorld = v;
 		return v;
 	}
+	#end
 
 	/**
 	* An array of `BalancedTree` containing sorted `FoxDrawTree` for drawing.

@@ -1,5 +1,6 @@
 package foxlite.physics;
 
+#if foxlite_physics
 import foxlite.FoxBasic;
 
 /**
@@ -90,6 +91,8 @@ class FoxPhysicsWorldBase extends FoxBasic {
 	}
 
 	public override function destroy() {
+		FoxCollisionHandler.destroyMeshes();
 		super.destroy();
 	}
 }
+#end
