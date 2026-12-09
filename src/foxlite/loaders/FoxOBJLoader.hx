@@ -29,7 +29,7 @@ class FoxOBJLoader {
 		@returns An Object containing an Array of meshes (with materials applied) and a Map containing the materials from the MTL file (if it exists).
 	**/
 	public static function load(name:String, ?extraShaderFlags:Array<String>, ?customShaderPath:String):{meshes:Array<FoxMesh>, materials:Map<String, FoxMaterial>} {
-		final cacheKey:String = name + extraShaderFlags?.join(";") + customShaderPath;
+		final cacheKey:String = name + '-' + customShaderPath + '-' + extraShaderFlags?.join(";");
 
 		// Check cache
 		if(FoxCache.meshes().exists(cacheKey)) {
