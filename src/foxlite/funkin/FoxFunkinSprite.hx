@@ -50,15 +50,6 @@ class FoxFunkinSprite extends FoxFlxSprite {
 		
 		super(target, _material, spritePixelSize);
 	}
-
-	var __lastAnim:Null<String> = null;
-	public override function update(dt:Float) {
-		if(checkAnimate()) {
-			checkBitmap();
-			calculateMesh();
-		}
-		super.update(dt);
-	}
 	
 	public override function calculateMesh() {
 		if(!checkAnimate() || _matrix == null) {
@@ -72,8 +63,8 @@ class FoxFunkinSprite extends FoxFlxSprite {
 		var height = __prevGraphicHeight;
 		var w = width * pixelSize;
 		var h = height * pixelSize;
-		var ox = (spr.timeline._bounds.x - spr.frameOffset.x) * pixelSize;
-		var oy = spr.frameOffset.y * pixelSize; // Why does timeline bounds y not work
+		var ox = (-spr.frameOffset.x + spr.timeline._bounds.x) * pixelSize;
+		var oy = -spr.frameOffset.y * pixelSize; // timeline bounds y wont align properly for some reason
 
 		if(!__defaultUVs) {
 			uvsRaw[0] = 0; uvsRaw[1] = 0;
@@ -116,8 +107,8 @@ class FoxFunkinSprite extends FoxFlxSprite {
 			__prevGraphicWidth = graphic.width;
 			__prevGraphicHeight = graphic.height;
 			@:privateAccess _matrix.copyFrom(renderTexture._matrix);
-			calculateMesh();
 		}
+		calculateMesh();
 	}
 
 	public function checkAnimate():Bool {
