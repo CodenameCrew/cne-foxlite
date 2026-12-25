@@ -27,6 +27,12 @@ class FoxMaterial {
 	public static var __GLOBAL_ID = 0x69;
 
 	/**
+		Uniforms that are applied to every `FoxMaterial`.
+		Useful for iTime or something.
+	**/
+	public static var GLOBAL_PARAMS:Map<String, Dynamic> = new StringMap();
+
+	/**
 		Internal id for this material, do not change it
 	**/
 	var __id(default, set):Int = 0;
@@ -100,6 +106,16 @@ class FoxMaterial {
 
 	// Basic functions
 	// These cover color, lighting and reflection related params
+
+
+	public static function setGlobalParam(pname:String, value:Dynamic):Void
+		GLOBAL_PARAMS.set(pname, value);
+
+	public static function getGlobalParam(pname:String):Dynamic
+		return GLOBAL_PARAMS.get(pname);
+
+	public static function removeGlobalParam(pname:String):Void
+		GLOBAL_PARAMS.remove(pname);
 
 	/**
 		Sets the material tint color, acts like `colorMultipliers`
@@ -228,29 +244,39 @@ class FoxMaterial {
 		Uploads uniform data to the shader when this material is active.
 	**/
 	public function pushShaderUniforms(passShader:FoxShader) {
-		for(key => value in params) {
-			switch Type.typeof(value) {
-				case TBool:
-					passShader.setBool(key, value);
-				case TInt, TFloat:
-					if(passShader.uniformCache.get(key)?.type == UType.INT) passShader.setInt(key, value);
-					else passShader.setFloat(key, value);
-				case TClass(Array):
-					passShader.setFloatArray(key, value);
-				case TClass(Matrix3D):
-					passShader.setMatrix4(key, value);
-				case TClass(Vector2):
-					passShader.setVector2(key, value);
-				case TClass(Vector3D), TClass(Vector4):
-					if(passShader.uniformCache.get(key)?.type == UType.FLOAT_VEC3) passShader.setVector3(key, value);
-					else passShader.setVector4(key, value);
-				default:
-					// nothing
-			}
+		for (key => value in GLOBAL_PARAMS) {
+			if (params.exists(key)) continue;
+
+			uploadUniform(passShader, key, value);
 		}
-		
-		for(key => tex in textures) passShader.setSampler2D(key, tex);
+
+		for (key => value in params)
+			uploadUniform(passShader, key, value);
+
+		for(key => tex in textures)
+			passShader.setSampler2D(key, tex);
 		passShader.setFloat("alphaScissor", alphaScissor);
+	}
+
+	public static function uploadUniform(passShader:FoxShader, key:String, value:Dynamic) {
+		switch Type.typeof(value) {
+			case TBool:
+				passShader.setBool(key, value);
+			case TInt, TFloat:
+				if(passShader.uniformCache.get(key)?.type == UType.INT) passShader.setInt(key, value);
+				else passShader.setFloat(key, value);
+			case TClass(Array):
+				passShader.setFloatArray(key, value);
+			case TClass(Matrix3D):
+				passShader.setMatrix4(key, value);
+			case TClass(Vector2):
+				passShader.setVector2(key, value);
+			case TClass(Vector3D), TClass(Vector4):
+				if(passShader.uniformCache.get(key)?.type == UType.FLOAT_VEC3) passShader.setVector3(key, value);
+				else passShader.setVector4(key, value);
+			default:
+				// nothing
+		}
 	}
 
 	/**
@@ -345,7 +371,7 @@ class FoxMaterial {
 		Creates a line material using foxlite's minimal shader
 	**/
 	public static function createLine(?shaderFlags:Array<String>, thickness:Float=1):FoxMaterial {
-		if(shaderFlags == null) shaderFlags = ["SOLID", "VERTEX_COLORS"];
+		shaderFlags ??= ["SOLID", "VERTEX_COLORS"];
 		var mat = FoxMaterial.createMinimal(shaderFlags);
 		mat.renderMode = 1; // GL.LINES
 		mat.lineWidth = thickness;
@@ -357,7 +383,7 @@ class FoxMaterial {
 		This material can recieve lights and shadows, aswell as having reflections and custom vertex transforms
 	**/
 	public static function createLineShaded(?shaderFlags:Array<String>, thickness:Float=1):FoxMaterial {
-		if(shaderFlags == null) shaderFlags = ["SOLID", "VERTEX_COLORS"];
+		shaderFlags ??= ["SOLID", "VERTEX_COLORS"];
 		var mat = FoxMaterial.createBasic(shaderFlags);
 		mat.renderMode = 1; // GL.LINES
 		mat.lineWidth = thickness;
@@ -368,7 +394,7 @@ class FoxMaterial {
 		Creates a line material using a custom shader
 	**/
 	public static function createLineCustom(shaderPath:String, ?shaderFlags:Array<String>, thickness:Float=1):FoxMaterial {
-		if(shaderFlags == null) shaderFlags = ["SOLID", "VERTEX_COLORS"];
+		shaderFlags ??= ["SOLID", "VERTEX_COLORS"];
 		var mat = FoxMaterial.createCustom(shaderPath, shaderFlags);
 		mat.renderMode = 1; // GL.LINES
 		mat.lineWidth = thickness;
