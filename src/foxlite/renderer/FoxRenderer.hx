@@ -875,6 +875,9 @@ class FoxRenderer {
 		if(attrib.boneIndex != -1)
 			FoxRenderer.setAttributePointerAt(attrib.boneIndex, buffers[FoxVertexBufferType.BONE_INDICES]);
 
+		if(attrib.instanceData != -1)
+			FoxRenderer.setAttributePointerMultiAt(attrib.instanceData, null, 4);
+
 		// Draw things the OpenGL way
 		@:privateAccess // Shut up haxe everything is okay
 		gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer.id);
